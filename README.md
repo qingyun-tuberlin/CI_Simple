@@ -1,5 +1,12 @@
 # CICD_Simple
 
+## content
+Lint
+Test
+Coverage
+matrix strategy
+
+## cmd
 ruff check .   
 check code quality
 
@@ -29,3 +36,47 @@ From this came:
 lint — check code for problems
 linter — a tool that performs linting
 linting — the process of checking code
+
+## idea of CI
+                 Code
+                   │
+                   ↓
+             ┌── Quality Gate ──┐
+             │                  │
+             │ Ruff             │
+             │ pytest           │
+             │ Coverage         │
+             │ Type Check       │
+             │ Security Check   │
+             │ Build            │
+             │                  │
+             └────────┬─────────┘
+                      │
+               all pass？
+                  /       \
+                YES       NO
+                 ↓         ↓
+                ✅         ❌
+
+
+## current CI structure
+                    git push
+                        │
+                        ↓
+                   GitHub Actions
+                        │
+          ┌─────────────┼─────────────┐
+          ↓             ↓             ↓
+      Python 3.11   Python 3.12   Python 3.13
+          │             │             │
+         Ruff          Ruff          Ruff
+          │             │             │
+        pytest        pytest        pytest
+          │             │             │
+       coverage      coverage      coverage
+          │             │             │
+          └─────────────┼─────────────┘
+                        ↓
+                    ALL PASS
+                        ↓
+                       ✅
