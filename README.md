@@ -1,4 +1,4 @@
-# CI/CD Simple
+# CI Simple
 
 A simple Python project for learning the basic concepts of **Continuous Integration (CI)** with GitHub Actions.
 
